@@ -135,6 +135,7 @@ Chinese: 儒道, 儒将, 唐仪, 超越孙子兵法, 儒家竞合之道, 平衡�
 - Cloudflare Pages: https://rudao-tonytong.pages.dev
 - GitHub Pages: https://com1010.github.io/rudao/
 - Google Sites: https://sites.google.com/view/tonytong/
+- Reader Reviews and Endorsements: https://rudao.org/endorsements - all 70 reader endorsements, testimonials and blurbs for RuDao (儒道) by Tony Tong, with named anchors /endorsements#endorse-<id> per endorsement. The home page keeps a featured six-card showcase at #endorsements linking to this page.
 
 ## Social Links
 

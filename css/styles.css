@@ -6347,3 +6347,97 @@ body.ch-body .chapter-band {
 .hero-hits .zh { font-size: 6pt; font-weight: 400; }
 .hero-hits img { height: 14px; border-radius: 2px; vertical-align: middle; }
 .blog-anchor { display: block; height: 0; overflow: hidden; scroll-margin-top: 84px; }
+
+/* ============================================
+   HERO endorsement marquee (below Readers' Blog button)
+   ============================================ */
+.hero-marquee {
+    max-width: 920px;
+    width: 100%;
+    margin: 0.9rem auto 0;
+    overflow: hidden;
+    border: 1px solid rgba(169, 50, 38, 0.35);
+    border-radius: 999px;
+    background: rgba(250, 247, 240, 0.88);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.hero-marquee-track {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    animation: heroMarqueeScroll 90s linear infinite;
+    will-change: transform;
+}
+.hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
+@keyframes heroMarqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+.hero-marquee-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.55rem 1.2rem;
+    color: var(--ink-mid);
+    text-decoration: none;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+.hero-marquee-item:hover .hm-quote { color: var(--vermillion); }
+.hero-marquee-item .hm-name { color: var(--gray); font-size: 0.72rem; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+    .hero-marquee-track { animation: none; }
+    .hero-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+}
+
+/* ============================================
+   Endorsements featured showcase (homepage, after split)
+   ============================================ */
+.endorse-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.2rem;
+}
+.endorse-featured-card {
+    background: var(--paper-warm);
+    border: 1px solid rgba(10, 10, 10, 0.08);
+    border-radius: 10px;
+    padding: 1.4rem 1.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.endorse-featured-card .endorse-name {
+    font-family: var(--font-serif-en);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink-black);
+    margin: 0;
+}
+.endorse-featured-card .endorse-role {
+    font-size: 0.76rem;
+    color: var(--gray);
+    margin: 0;
+    line-height: 1.5;
+}
+.endorse-featured-card .endorse-featured-line {
+    font-family: var(--font-serif-en-body);
+    font-style: italic;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-mid);
+    margin: 0.2rem 0 0;
+    flex: 1;
+}
+.endorse-featured-card .endorse-featured-more {
+    color: var(--vermillion);
+    font-size: 0.82rem;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+.endorse-featured-card .endorse-featured-more:hover { text-decoration: underline; }
+.endorse-all-link { text-align: center; margin-top: 2.2rem; }
+.endorse-all-link .btn { min-width: min(340px, 80vw); }
+@media (max-width: 860px) { .endorse-featured-grid { grid-template-columns: 1fr; } }
