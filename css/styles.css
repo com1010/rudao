@@ -6361,7 +6361,7 @@ body.ch-body .chapter-band {
     overflow: hidden;
 }
 .hero-marquee-viewport {
-    height: 4.7rem;
+    height: 3.4rem;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
@@ -6382,11 +6382,11 @@ body.ch-body .chapter-band {
     display: flex;
     align-items: baseline;
     gap: 0.45rem;
-    padding: 0.45rem 1.3rem;
+    padding: 0;
     color: var(--ink-mid);
     text-decoration: none;
-    font-size: 0.92rem;
-    line-height: 1.85rem;
+    font-size: 12px;
+    line-height: 1.7rem;
     white-space: nowrap;
     overflow: hidden;
 }
@@ -6395,7 +6395,7 @@ body.ch-body .chapter-band {
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.hero-marquee-item .hm-name { flex: 0 0 auto; color: var(--gray); font-size: 0.78rem; }
+.hero-marquee-item .hm-name { flex: 0 0 auto; color: var(--gray); font-size: 10px; }
 .hero-marquee-item .hm-quote { flex: 1 1 auto; min-width: 0; }
 .hero-marquee-item:hover .hm-quote { color: var(--vermillion); }
 @media (prefers-reduced-motion: reduce) {
