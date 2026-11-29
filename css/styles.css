@@ -6349,7 +6349,7 @@ body.ch-body .chapter-band {
 .blog-anchor { display: block; height: 0; overflow: hidden; scroll-margin-top: 84px; }
 
 /* ============================================
-   HERO endorsement marquee (two rows, above author line)
+   HERO endorsement marquee (vertical upward scroll, 2 rows visible)
    ============================================ */
 .hero-marquee {
     max-width: 920px;
@@ -6360,42 +6360,47 @@ body.ch-body .chapter-band {
     background: rgba(250, 247, 240, 0.88);
     overflow: hidden;
 }
-.hero-marquee-row {
+.hero-marquee-viewport {
+    height: 4.7rem;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.hero-marquee-row + .hero-marquee-row {
-    border-top: 1px solid rgba(169, 50, 38, 0.18);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
 }
 .hero-marquee-track {
-    display: inline-flex;
-    align-items: baseline;
-    white-space: nowrap;
-    animation: heroMarqueeScroll 90s linear infinite;
+    display: flex;
+    flex-direction: column;
+    animation: heroMarqueeUp 280s linear infinite;
     will-change: transform;
 }
-.hero-marquee-track.hm-rev { animation-direction: reverse; }
 .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
-@keyframes heroMarqueeScroll {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+@keyframes heroMarqueeUp {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
 }
 .hero-marquee-item {
-    display: inline-flex;
+    flex: 0 0 auto;
+    display: flex;
     align-items: baseline;
-    gap: 0.4rem;
-    padding: 0.62rem 1.2rem;
+    gap: 0.45rem;
+    padding: 0.45rem 1.3rem;
     color: var(--ink-mid);
     text-decoration: none;
     font-size: 0.92rem;
-    line-height: 1.45;
+    line-height: 1.85rem;
+    white-space: nowrap;
+    overflow: hidden;
 }
+.hero-marquee-item .hm-quote,
+.hero-marquee-item .hm-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.hero-marquee-item .hm-name { flex: 0 0 auto; color: var(--gray); font-size: 0.78rem; }
+.hero-marquee-item .hm-quote { flex: 1 1 auto; min-width: 0; }
 .hero-marquee-item:hover .hm-quote { color: var(--vermillion); }
-.hero-marquee-item .hm-name { color: var(--gray); font-size: 0.78rem; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
     .hero-marquee-track { animation: none; }
-    .hero-marquee-row { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+    .hero-marquee-viewport { overflow-y: auto; mask-image: none; -webkit-mask-image: none; height: auto; max-height: 9rem; }
 }
 
 /* ============================================
