@@ -6349,18 +6349,24 @@ body.ch-body .chapter-band {
 .blog-anchor { display: block; height: 0; overflow: hidden; scroll-margin-top: 84px; }
 
 /* ============================================
-   HERO endorsement marquee (below Readers' Blog button)
+   HERO endorsement marquee (two rows, above author line)
    ============================================ */
 .hero-marquee {
     max-width: 920px;
     width: 100%;
-    margin: 0.9rem auto 0;
-    overflow: hidden;
+    margin: 1rem auto 0.2rem;
     border: 1px solid rgba(169, 50, 38, 0.35);
-    border-radius: 999px;
+    border-radius: 16px;
     background: rgba(250, 247, 240, 0.88);
+    overflow: hidden;
+}
+.hero-marquee-row {
+    overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.hero-marquee-row + .hero-marquee-row {
+    border-top: 1px solid rgba(169, 50, 38, 0.18);
 }
 .hero-marquee-track {
     display: inline-flex;
@@ -6369,6 +6375,7 @@ body.ch-body .chapter-band {
     animation: heroMarqueeScroll 90s linear infinite;
     will-change: transform;
 }
+.hero-marquee-track.hm-rev { animation-direction: reverse; }
 .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
 @keyframes heroMarqueeScroll {
     from { transform: translateX(0); }
@@ -6378,17 +6385,17 @@ body.ch-body .chapter-band {
     display: inline-flex;
     align-items: baseline;
     gap: 0.4rem;
-    padding: 0.55rem 1.2rem;
+    padding: 0.62rem 1.2rem;
     color: var(--ink-mid);
     text-decoration: none;
-    font-size: 0.85rem;
-    line-height: 1.4;
+    font-size: 0.92rem;
+    line-height: 1.45;
 }
 .hero-marquee-item:hover .hm-quote { color: var(--vermillion); }
-.hero-marquee-item .hm-name { color: var(--gray); font-size: 0.72rem; white-space: nowrap; }
+.hero-marquee-item .hm-name { color: var(--gray); font-size: 0.78rem; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
     .hero-marquee-track { animation: none; }
-    .hero-marquee { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+    .hero-marquee-row { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
 }
 
 /* ============================================

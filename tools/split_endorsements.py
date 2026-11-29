@@ -239,9 +239,14 @@ new_src = src[:start] + showcase + src[end:]
 # quote data for the hero marquee (embedded as JSON)
 import json as _json
 qdata = [{k: q[k] for k in ("id", "name", "quote")} for q in quotes if q["quote"]]
-new_src = new_src.replace(
-    "<!-- ==== HERO MARQUEE DATA ==== -->",
-    "<script>window.ENDORSE_QUOTES=" + _json.dumps(qdata, ensure_ascii=False) + ";</script>")
+data_script = "<script>window.ENDORSE_QUOTES=" + _json.dumps(qdata, ensure_ascii=False) + ";</script>"
+if "window.ENDORSE_QUOTES=" in new_src:
+    # re-run: replace the existing data script (two-row marquee block)
+    new_src = re.sub(r"<script>window\.ENDORSE_QUOTES=\[.*?\];</script>", data_script, new_src, count=1, flags=re.S)
+else:
+    new_src = new_src.replace(
+        "<!-- ==== HERO MARQUEE DATA ==== -->",
+        data_script)
 
 with io.open(IDX, "w", encoding="utf-8", newline="\n") as f:
     f.write(new_src)
