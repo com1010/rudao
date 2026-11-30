@@ -6464,3 +6464,36 @@ body.ch-body .chapter-band {
 .endorse-all-link { text-align: center; margin-top: 2.2rem; }
 .endorse-all-link .btn { min-width: min(340px, 80vw); }
 @media (max-width: 860px) { .endorse-featured-grid { grid-template-columns: 1fr; } }
+
+/* ============================================
+   Ch 7.4 HuaXue media: logo + Tony Tong RuFu photo
+   ============================================ */
+.huaxue-media {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2.2rem;
+    flex-wrap: wrap;
+    margin: 1.6rem auto 0.6rem;
+    max-width: 680px;
+}
+.huaxue-media figure { margin: 0; text-align: center; }
+.huaxue-media img {
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(20, 12, 8, 0.16);
+    border: 1px solid rgba(10, 10, 10, 0.1);
+}
+.huaxue-logo-figure img { width: 132px; height: auto; }
+.huaxue-photo-figure img { width: min(250px, 62vw); height: auto; }
+.huaxue-media figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--gray, #6b6b6b);
+    line-height: 1.5;
+}
+@media (max-width: 640px) {
+    .huaxue-media { gap: 1.4rem; }
+    .huaxue-logo-figure img { width: 104px; }
+    .huaxue-photo-figure img { width: min(220px, 66vw); }
+}
