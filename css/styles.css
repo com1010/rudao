@@ -6497,3 +6497,54 @@ body.ch-body .chapter-band {
     .huaxue-logo-figure img { width: 104px; }
     .huaxue-photo-figure img { width: min(220px, 66vw); }
 }
+
+/* ============================================
+   Ch 7.5 Tong Cho Sam book 2 block (after father's signature)
+   ============================================ */
+.tcs-book-frame {
+    margin: 2.2rem auto 1.2rem;
+    max-width: 680px;
+    padding: 1.6rem 1.5rem 1.3rem;
+    border: 1px solid rgba(169, 50, 38, 0.3);
+    border-left: 4px solid rgba(169, 50, 38, 0.75);
+    border-radius: 10px;
+    background: rgba(250, 247, 240, 0.6);
+}
+.tcs-book-frame p { margin: 0 0 0.7rem; }
+.tcs-book-head {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--vermillion, #a93226);
+    margin-bottom: 1rem !important;
+}
+.tcs-book-media {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+}
+.tcs-book-media figure { margin: 0; text-align: center; }
+.tcs-book-media img {
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(20, 12, 8, 0.16);
+    border: 1px solid rgba(10, 10, 10, 0.1);
+}
+.tcs-book-media figure:first-child img { width: min(210px, 58vw); height: auto; }
+.tcs-book-media figure:last-child img { width: min(280px, 66vw); height: auto; }
+.tcs-book-media figcaption { margin-top: 0.4rem; font-size: 0.72rem; color: var(--gray, #6b6b6b); }
+.tcs-book-title {
+    font-family: var(--font-body, Georgia, serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ink-black, #1a1a1a);
+    line-height: 1.55;
+}
+.tcs-book-sub { font-size: 0.85rem; line-height: 1.6; color: var(--ink-mid, #4a4a4a); }
+.tcs-book-foundation { font-size: 0.88rem; color: var(--ink-mid, #4a4a4a); }
+.tcs-book-link { font-size: 0.85rem; }
+.tcs-book-link a { color: var(--vermillion, #a93226); text-decoration: none; word-break: break-all; }
+.tcs-book-link a:hover { text-decoration: underline; }
