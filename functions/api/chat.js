@@ -353,7 +353,11 @@ async function getCorpus(origin) {
     const locs = [...String(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map((m) => m[1].replace(/^https?:\/\/[^/]+/i, '').trim())
       .filter((p) => p && !/\.(png|jpg|jpeg|svg|ico|xml|txt|webmanifest)$/i.test(p));
-    const pages = (await Promise.allSettled(locs.map(async (path) => {
+    /* Cloudflare caps a single Worker invocation at 50 subrequests.
+       Fetching the whole sitemap blew that limit on cold starts ("Too
+       many subrequests"), which killed the whole provider chain. Cap
+       the corpus and keep plenty of headroom for the answer provider. */
+    const pages = (await Promise.allSettled(locs.slice(0, 38).map(async (path) => {
       const r = await fetch(origin + path, {
         headers: { 'User-Agent': 'RuDao-Chat/1.0 (+https://rudao.org)' },
         cf: { cacheTtl: 86400, cacheEverything: true }
