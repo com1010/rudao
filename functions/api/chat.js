@@ -769,7 +769,9 @@ async function handlePost(context) {
   const systemPrompt = SYSTEM + (site || '(site summary unavailable)') + '\n\nFACT SHEET:\n' + FACTS + recitalNote + pageNote + retrievalNote;
 
   /* Walk the chain: a free provider that fails or hits its daily
-     allowance hands over to the next one instead of showing an error. */
+     allowance hands over to the next one instead of showing an error.
+     Transient faults (gateway hiccup, per-minute rate limit) are common,
+     so each provider gets one immediate retry before we move on. */
   let last = { ok: false, status: 502, detail: 'no provider answered' };
   const tried = [];
   for (const name of chain) {
@@ -778,6 +780,16 @@ async function handlePost(context) {
       r = await runProvider(name, env, systemPrompt, turns, maxOut);
     } catch (err) {
       r = { ok: false, status: 502, detail: String((err && err.message) || err).slice(0, 200) };
+    }
+    if (!(r && r.ok && r.reply)) {
+      const st = (r && r.status) || 0;
+      if (st === 0 || st === 429 || st >= 500) {
+        try {
+          r = await runProvider(name, env, systemPrompt, turns, maxOut);
+        } catch (err) {
+          r = { ok: false, status: 502, detail: String((err && err.message) || err).slice(0, 200) };
+        }
+      }
     }
     if (r && r.ok && r.reply) {
       r.reply = capSpeech(r.reply);

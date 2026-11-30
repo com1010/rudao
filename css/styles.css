@@ -6381,8 +6381,8 @@ body.ch-body .chapter-band {
     flex: 0 0 auto;
     display: flex;
     align-items: baseline;
-    gap: 0.45rem;
-    padding: 0;
+    gap: 0.3rem;
+    padding: 0 0.8rem;
     color: var(--ink-mid);
     text-decoration: none;
     font-size: 12px;
@@ -6404,7 +6404,7 @@ body.ch-body .chapter-band {
     .hero-marquee-item {
         white-space: normal;
         line-height: 1.45;
-        padding: 0.15rem 1rem 0.25rem;
+        padding: 0.1rem 0.8rem 0.15rem;
         display: block;
     }
     .hero-marquee-item .hm-name { display: block; }
