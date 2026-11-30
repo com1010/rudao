@@ -80,6 +80,19 @@ export function archiveChat(context, turns, result, provider, startedAt) {
     exchanges: list.filter((m) => m && m.role === 'user').length
   };
   background(context, put(env, 'chat', payload));
+  /* Public counter: how many questions readers have asked the AI. */
+  background(context, bumpChatCounter(env));
+}
+
+async function bumpChatCounter(env) {
+  const store = kv(env);
+  if (!store) return;
+  try {
+    const n = parseInt((await store.get('counter:chat-asks')) || '0', 10) || 0;
+    await store.put('counter:chat-asks', String(n + 1));
+  } catch (err) {
+    /* counting must never break the chat */
+  }
 }
 
 export function archiveMessage(context, fields) {

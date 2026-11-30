@@ -594,7 +594,7 @@ gtag('config', 'G-RGB4VR25DC');
             })();
             </script>
 
-            <p class="hero-by">Author 作者: 唐仪 <a href="https://TonyTong.cc" target="_blank" rel="noopener noreferrer" class="urltext">TonyTong.cc</a><span class="hero-hits">*<span id="hitCount">0</span></span>
+            <p class="hero-by">Author 作者: 唐仪 <a href="https://TonyTong.cc" target="_blank" rel="noopener noreferrer" class="urltext">TonyTong.cc</a><span class="hero-hits">*<span id="hitCount">0</span></span><span class="hero-hits hero-chats" title="Chat with author - 儒道 作者互动 谈书问道 有问必答">&#128172;<span id="chatCount">0</span></span>
             <script>
             (function () {
                 var el = document.getElementById("hitCount");
@@ -602,7 +602,15 @@ gtag('config', 'G-RGB4VR25DC');
                 fetch("/api/hits").then(function (r) { return r.json(); }).then(function (j) {
                     if (j && typeof j.count === "number") el.textContent = j.count.toLocaleString("en-US");
                     else el.style.display = "none";
-                }).catch(function () { el.style.display = "none"; });
+                    var cc = document.getElementById("chatCount");
+                    var cw = cc && cc.parentNode;
+                    if (j && typeof j.chats === "number") cc.textContent = j.chats.toLocaleString("en-US");
+                    else if (cw) cw.style.display = "none";
+                }).catch(function () {
+                    el.style.display = "none";
+                    var cw = document.getElementById("chatCount");
+                    if (cw && cw.parentNode) cw.parentNode.style.display = "none";
+                });
             })();
             </script></p>
 

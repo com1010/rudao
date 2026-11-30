@@ -6548,3 +6548,6 @@ body.ch-body .chapter-band {
 .tcs-book-link { font-size: 0.85rem; }
 .tcs-book-link a { color: var(--vermillion, #a93226); text-decoration: none; word-break: break-all; }
 .tcs-book-link a:hover { text-decoration: underline; }
+
+/* chat-ask counter, shown beside the visit counter */
+.hero-chats { margin-left: 0.55em; }
