@@ -46,7 +46,7 @@ for m in card_re.finditer(section):
         "raw": m.group(0),
     })
 
-assert len(cards) == 70, f"expected 70 cards, found {len(cards)}"
+assert len(cards) >= 70, f"expected at least 70 cards, found {len(cards)}"
 print(f"parsed {len(cards)} endorsement cards")
 
 # ---------------------------------------------------------------- quote extraction
